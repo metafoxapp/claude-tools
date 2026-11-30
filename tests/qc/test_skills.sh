@@ -119,11 +119,14 @@ fi
 
 cp="$PLUGIN/skills/copilot-run/SKILL.md"
 if [ -f "$cp" ]; then
-  # The router names every other skill and keeps the file-writing ones on the user's command.
+  # The router names every other skill and runs the file-writing ones by reading their SKILL.md.
   for s in requirement-review release-review checklist-gen checklist-import ticket-review retest-run testrun-report; do
     assert_contains "$(cat "$cp")" "/yn-qc:$s" "copilot-run: routes to $s"
   done
-  assert_contains "$(cat "$cp")" "start only on the user's own command" "copilot-run: does not start file-writing skills itself"
+  for s in checklist-gen checklist-import retest-run; do
+    assert_contains "$(cat "$cp")" '${CLAUDE_SKILL_DIR}/../'"$s"'/SKILL.md' "copilot-run: reads $s to run it"
+  done
+  assert_contains "$(cat "$cp")" "Before a step that writes" "copilot-run: announces what a writing step will change"
 fi
 
 exit $FAILS

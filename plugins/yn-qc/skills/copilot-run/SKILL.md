@@ -26,23 +26,26 @@ Decide from what the user gave and what already exists. Ask one question only wh
 
 ## 2. Life cycle
 
-| # | Stage | Skill | Argument | Output handed to the next stage | Started by |
+| # | Stage | Skill | Argument | Output handed to the next stage | Writes |
 |---|---|---|---|---|---|
-| 1 | Understand the requirement | `/yn-qc:requirement-review` | tasks 1–2 | Labelled items, open questions (`topic`, `question`, `kind`, `priority`) | you |
-| 2 | Design scenarios | `/yn-qc:requirement-review` | task 3 (task 4 to check coverage) | Scenario rows in the checklist columns | you |
-| 3 | Build the checklist | `/yn-qc:checklist-gen` for one feature; `/yn-qc:checklist-import` for a whole document set | `new <PRD>`; `<folder or files>` | Data file, Checklist + RTM workbook, Open Questions file | the user |
-| 4 | Execute | Testers by hand in the workbook; `/yn-qc:retest-run` through the UI; `/yn-qc:testrun-report` for an automated suite | `[round] [scope]` | Results per test case, a run summary | the user (`testrun-report`: you) |
-| 5 | Record results | `/yn-qc:checklist-gen` | `results` | Rebuilt workbook, counts by priority | the user |
-| 6 | Log defects | `/yn-qc:ticket-review` | `log bug` or `log improvement` | Ticket text, Issue Log entry | you |
-| 7 | Handle a change | `/yn-qc:checklist-gen` for scope; `/yn-qc:release-review` for what to retest | `scope-change`; `regression <change>` | Updated checklist, regression list | the user; you |
-| 8 | Decide the release | `/yn-qc:release-review` | `go/no-go`, `estimate <scope>` or `status report` | Verdict with the numbers behind it | you |
+| 1 | Understand the requirement | `/yn-qc:requirement-review` | tasks 1–2 | Labelled items, open questions (`topic`, `question`, `kind`, `priority`) | nothing |
+| 2 | Design scenarios | `/yn-qc:requirement-review` | task 3 (task 4 to check coverage) | Scenario rows in the checklist columns | nothing |
+| 3 | Build the checklist | `/yn-qc:checklist-gen` for one feature; `/yn-qc:checklist-import` for a whole document set | `new <PRD>`; `<folder or files>` | Data file, Checklist + RTM workbook, Open Questions file | files |
+| 4 | Execute | Testers by hand in the workbook; `/yn-qc:retest-run` through the UI; `/yn-qc:testrun-report` for an automated suite | `[round] [scope]` | Results per test case, a run summary | files; `retest-run` also drives the test site |
+| 5 | Record results | `/yn-qc:checklist-gen` | `results` | Rebuilt workbook, counts by priority | files |
+| 6 | Log defects | `/yn-qc:ticket-review` | `log bug` or `log improvement` | Ticket text, Issue Log entry | nothing |
+| 7 | Handle a change | `/yn-qc:checklist-gen` for scope; `/yn-qc:release-review` for what to retest | `scope-change`; `regression <change>` | Updated checklist, regression list | files (scope only) |
+| 8 | Decide the release | `/yn-qc:release-review` | `go/no-go`, `estimate <scope>` or `status report` | Verdict with the numbers behind it | nothing |
 
 Stages repeat: 4 → 5 → 6 loop once per test round, and 7 sends the work back to 1 or 2 for the changed part only.
 
 ## 3. Run a step
 
-- **Started by you** (`requirement-review`, `release-review`, `ticket-review`, `testrun-report`): load that skill and follow it as written, including its output format.
-- **Started by the user** (`checklist-gen`, `checklist-import`, `retest-run`): these write files or drive a site, so they start only on the user's own command. Say in one line what the step will write and where, then give the command with its argument filled in. Continue with the next stage when it has finished.
+You run every step yourself, including the ones that write files.
+
+- **Load the skill** for the step and follow it as written, including its output format.
+- **`checklist-gen`, `checklist-import` and `retest-run`** are not offered to you as skills, because they start only on a user command. Read the file instead and follow it exactly as if it had been invoked: `${CLAUDE_SKILL_DIR}/../checklist-gen/SKILL.md`, `${CLAUDE_SKILL_DIR}/../checklist-import/SKILL.md`, `${CLAUDE_SKILL_DIR}/../retest-run/SKILL.md`. Inside such a file, `${CLAUDE_SKILL_DIR}` means the folder of the file you read. Where skills are loaded by name and that path does not exist, load the skill by its name.
+- **Before a step that writes**, say in one line what it will create or change and where (data file, workbook, Open Questions file, the test site and accounts for `retest-run`), then go on without waiting. Wait for the user only when the request did not ask for that output, when the step would overwrite a file you did not build in this session, or when the target site or account is not the one the user named.
 - Before a step, check that the previous stage's output exists; if it does not, run that stage first and say why.
 - Pass outputs on unchanged: scenario rows go into the checklist as written, open questions keep their IDs, a ticket cites the test case and question IDs it comes from.
 
@@ -51,7 +54,7 @@ Stages repeat: 4 → 5 → 6 loop once per test round, and 7 sends the work back
 For a request that spans stages ("from this PRD to a checklist", "retest the fixes and tell me if we can release"):
 
 1. List the stages you will run, in order, with the skill for each. One line per stage.
-2. Run them one at a time. Stop at every user-started step and at every open question that blocks a Critical scenario.
+2. Run them one at a time. Stop only for the cases in section 3 and for an open question that blocks a Critical scenario.
 3. After each stage report in three lines: stage done, what it produced (counts and IDs), next step with its command.
 
 With no clear request: locate the stage, say which one it is and why, and propose the next step.
@@ -60,5 +63,5 @@ With no clear request: locate the stage, say which one it is and why, and propos
 
 - Analysing a requirement or judging a release from memory instead of loading the skill that owns the rules.
 - Jumping to a later stage because its input "probably exists" (a verdict without checklist numbers, a checklist without scenarios).
-- Running a file-writing skill's steps yourself instead of handing the command to the user.
+- Running a file-writing step from memory instead of reading that skill's file first, or writing without saying what will change.
 - Restarting the whole life cycle after a small change instead of redoing only the affected part.

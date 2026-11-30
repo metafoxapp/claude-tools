@@ -18,10 +18,10 @@
     {
       "name": "yn-qc",
       "displayName": "YN · QC",
-      "description": "QC toolkit. requirement-review, release-review (go/no-go), checklist-gen/import (Excel checklist + RTM + open questions), ticket-review (Jira), retest-run (UI-only Playwright), testrun-report.",
+      "description": "QC toolkit. copilot-run (entry point that routes to the others), requirement-review, release-review (go/no-go), checklist-gen/import (Excel checklist + RTM + open questions), ticket-review (Jira), retest-run (UI-only Playwright), testrun-report.",
       "category": "productivity",
       "tags": ["yn", "role:qc", "qc", "testing", "checklist"],
-      "version": "0.2.0",
+      "version": "0.3.0",
       "source": "./plugins/yn-qc"
     }
   ]

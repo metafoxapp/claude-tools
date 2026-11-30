@@ -42,6 +42,7 @@ Tool là **danh từ** mô tả thứ nó quản lý. Không ghi version hay ng�
 - `name` trong frontmatter trùng tên thư mục.
 - `description` ngắn (một câu), vì mô tả của mọi skill đã bật đều nạp vào context mỗi phiên.
 - Skill có tác dụng phụ (ghi file, commit, chạy nền, đổi cấu hình) đặt `disable-model-invocation: true`.
+- **Ngoại lệ cho skill điều phối:** một skill điều phối (ví dụ `copilot-run`) được tự chạy các skill có tác dụng phụ **trong cùng plugin** bằng cách đọc `SKILL.md` của chúng qua `${CLAUDE_SKILL_DIR}/../<skill>/SKILL.md` và làm theo. Bản thân skill điều phối không đặt `disable-model-invocation`, nhưng trước mỗi bước ghi nó phải nói rõ sẽ tạo hoặc sửa gì, ở đâu; và phải dừng hỏi khi yêu cầu không đòi kết quả đó, khi bước đó ghi đè file không do phiên này tạo, hoặc khi site/tài khoản đích không phải thứ người dùng đã nêu. Các skill có tác dụng phụ vẫn giữ `disable-model-invocation: true` để không bị kích hoạt trực tiếp từ câu nói thông thường.
 - Gọi script của plugin qua `${CLAUDE_SKILL_DIR}/../../scripts/<tool>/...`.
 - Nội dung SKILL.md và agent viết bằng tiếng Anh (hướng dẫn cho model); tài liệu cho người đọc (README, CONVENTIONS) viết bằng tiếng Việt.
 

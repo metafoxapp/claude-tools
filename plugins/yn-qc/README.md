@@ -23,6 +23,7 @@ Nếu máy không cho cài thẳng, dùng venv: `python3 -m venv .venv && . .ven
 
 | Lệnh | Việc |
 |---|---|
+| `/yn-qc:copilot-run` | Điểm vào chung: xác định đang ở bước nào của vòng đời QC, chọn skill cho bước tiếp theo và chuyển kết quả sang bước sau |
 | `/yn-qc:requirement-review` | Phân tích requirement, tìm gap, thiết kế scenario, kiểm tra độ phủ (trước khi test) |
 | `/yn-qc:release-review` | Release go/no-go, regression impact, estimate, báo cáo QC (từ kết quả test) |
 | `/yn-qc:checklist-gen` | Dựng/cập nhật file Checklist + RTM Excel và Open Questions |
@@ -39,7 +40,7 @@ Nếu máy không cho cài thẳng, dùng venv: `python3 -m venv .venv && . .ven
 bash scripts/build-zips.sh
 ```
 
-Kết quả nằm ở `dist/yn-qc/<skill>.zip`. Trên claude.ai, vào Settings → Capabilities/Skills và tải từng file zip lên. `retest-run` và `checklist-import` dùng skill `checklist-gen` (script, định dạng dữ liệu, quy tắc ghi kết quả), nên khi tải lên claude.ai phải tải cả `checklist-gen.zip`. Thư mục `dist/` không được commit.
+Kết quả nằm ở `dist/yn-qc/<skill>.zip`. Trên claude.ai, vào Settings → Capabilities/Skills và tải từng file zip lên. `retest-run` và `checklist-import` dùng skill `checklist-gen` (script, định dạng dữ liệu, quy tắc ghi kết quả), nên khi tải lên claude.ai phải tải cả `checklist-gen.zip`. `copilot-run` chỉ điều phối, nên phải tải kèm các skill mà bạn muốn nó gọi. Thư mục `dist/` không được commit.
 
 ## Template
 

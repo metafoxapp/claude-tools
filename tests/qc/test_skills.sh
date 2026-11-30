@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Checks the seven yn-qc skills: names, frontmatter, side-effect flags,
+# Checks the eight yn-qc skills: names, frontmatter, side-effect flags,
 # cross references, and that no project-specific data ships in the plugin.
 cd "$(dirname "$0")/../.." || exit 1
 . tests/qc/lib.sh
 
-SKILLS="requirement-review release-review checklist-gen checklist-import ticket-review retest-run testrun-report"
+SKILLS="copilot-run requirement-review release-review checklist-gen checklist-import ticket-review retest-run testrun-report"
 WRITERS=" checklist-gen checklist-import retest-run "
 
 fm_get() { # <file> <key>
@@ -115,6 +115,15 @@ if [ -f "$rl" ]; then
   for w in "NO-GO" "GO WITH RISK" "/yn-qc:requirement-review"; do
     assert_contains "$(cat "$rl")" "$w" "release-review: mentions $w"
   done
+fi
+
+cp="$PLUGIN/skills/copilot-run/SKILL.md"
+if [ -f "$cp" ]; then
+  # The router names every other skill and keeps the file-writing ones on the user's command.
+  for s in requirement-review release-review checklist-gen checklist-import ticket-review retest-run testrun-report; do
+    assert_contains "$(cat "$cp")" "/yn-qc:$s" "copilot-run: routes to $s"
+  done
+  assert_contains "$(cat "$cp")" "start only on the user's own command" "copilot-run: does not start file-writing skills itself"
 fi
 
 exit $FAILS

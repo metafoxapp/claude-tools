@@ -1,5 +1,11 @@
 # Changelog: yn-qc
 
+## 0.3.0
+
+- Skill mới `copilot-run`: điểm vào chung của plugin. Nó xác định feature đang ở bước nào của vòng đời QC (hiểu requirement, thiết kế scenario, dựng checklist, chạy test, ghi kết quả, log lỗi, xử lý thay đổi, quyết định release), chọn skill cho bước tiếp theo và chuyển kết quả của bước trước sang bước sau.
+- `copilot-run` không chứa quy tắc QC nào: nhãn, priority, định dạng checklist, định dạng ticket và tiêu chí release vẫn chỉ nằm ở các skill sở hữu chúng.
+- Skill ghi file (`checklist-gen`, `checklist-import`, `retest-run`) vẫn chỉ chạy khi người dùng tự gõ lệnh. `copilot-run` chuẩn bị đầu vào, nói rõ bước đó sẽ ghi gì rồi đưa lệnh kèm tham số.
+
 ## 0.2.0
 
 Tách `requirement-review` thành hai skill và viết lại sau khi đánh giá chất lượng:
